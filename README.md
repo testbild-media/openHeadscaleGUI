@@ -55,7 +55,7 @@ curl -fsSL https://raw.githubusercontent.com/testbild-media/openHeadscaleGUI/mai
 
 Der Installer
 
-1. lädt `ohg` und Headscale (v0.29.7) als Release-Binaries und **prüft die SHA256-Summen**
+1. lädt `ohg` und Headscale (v0.29.8) als Release-Binaries und **prüft die SHA256-Summen**
    (gibt es noch kein Release, wird automatisch aus dem Quellcode gebaut),
 2. legt den Systembenutzer `ohg`, `/etc/ohg/ohg.env` und `/var/lib/ohg` an,
 3. fragt Admin-Domain, E-Mail für Let's Encrypt und optional eine Admin-IP-Allowlist ab,
@@ -197,6 +197,12 @@ ist mit der Steuerung verbunden, aber nicht mit dem Relay, und damit nur direkt 
 dem Gerät: Tailscale neu starten (`sudo systemctl restart tailscaled`, unter Windows/macOS Tailscale beenden und
 neu öffnen, auf dem Handy das VPN aus- und einschalten). ohg meldet das nur bei Instanzen, die ausschließlich den
 zentralen DERP nutzen, und erst nach zwei Minuten (Neuverbindung nach einem Neustart von ohg).
+
+**Geräte ab Tailscale 1.106 erreichen ältere Geräte nicht** (z. B. kein Internet über den Exit-Node auf dem iPhone,
+obwohl die App „verbunden“ zeigt): Headscale bis v0.29.7 meldet neuen Geräten für jede Gegenstelle die falsche
+Protokollversion; sie beginnen dann einen Verbindungsaufbau, auf den ältere Geräte und der Server-Node nicht
+antworten. Behoben mit Headscale v0.29.8, das ohg ab v0.6.1 mitbringt – ohg aktualisieren, danach Tailscale auf dem
+Gerät einmal aus- und einschalten. Die Headscale-Version steht unter *Einstellungen*.
 
 **`lookup derp.… on [::1]:53: … connection refused` im Log von tailscaled:** Der DNS-Resolver des Geräts fehlt
 oder ist ausgefallen (z. B. `/etc/resolv.conf` ohne `nameserver`). Die Steuerung läuft dank Cache weiter, der

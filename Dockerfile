@@ -3,7 +3,7 @@
 # and the TCP/UDP forward ports are reachable, see docker-compose.yml.
 FROM golang:1.27-bookworm AS build
 ARG VERSION=docker
-ARG HEADSCALE_VERSION=0.29.7
+ARG HEADSCALE_VERSION=0.29.8
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
